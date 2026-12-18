@@ -76,7 +76,7 @@ def summarize(entries: list[dict], methods: list[str]) -> dict:
 
 
 def label(m: str) -> str:
-    return {"raw": "Raw", "m3": "M3", "znepro-calibrated": "ZNEPro (cal)"}.get(m, m)
+    return {"raw": "Raw", "m3": "M3", "znepro-calibrated": "ZNEPro (cal)", "mitiq-rem": "Mitiq REM"}.get(m, m)
 
 
 def build(run: Path) -> dict:
@@ -163,7 +163,8 @@ def build(run: Path) -> dict:
         ents = [e for e in table if e["metric_group"] == g]
         for a in methods:
             for b in methods:
-                if a == b or b not in (BASELINE, "m3") or methods.index(b) > methods.index(a):
+                # losses of each method against every method listed before it (Raw, baselines)
+                if a == b or methods.index(b) > methods.index(a):
                     continue
                 losses = [e for e in ents if e["values"].get(a) is not None and e["values"].get(b) is not None
                           and outcome(abs(e["values"][a] - e["ideal"]), abs(e["values"][b] - e["ideal"])) == "loss"]

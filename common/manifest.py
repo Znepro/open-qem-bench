@@ -21,7 +21,7 @@ MAINTAINER_DISCLOSURE = (
     "for every method, including ZNEPro."
 )
 
-TRACKED_PACKAGES = ["numpy", "scipy", "pyyaml", "qiskit", "mthree", "znepro"]
+TRACKED_PACKAGES = ["numpy", "scipy", "pyyaml", "qiskit", "mthree", "mitiq", "znepro"]
 
 
 def package_versions() -> dict[str, str]:

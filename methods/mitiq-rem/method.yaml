@@ -1,0 +1,24 @@
+name: mitiq-rem
+track: A
+version: "mitiq 1.1.0"
+license: GPL-3.0          # mitiq package license; this adapter is Apache-2.0 and imports mitiq as a dependency
+homepage: "https://github.com/unitaryfoundation/mitiq"
+maintained_by: "Unitary Foundation (Mitiq); this adapter by the repository maintainer"
+submitted_by: "ZNEPro (repository maintainer)"
+inputs_required:
+  counts: true
+  circuit: true
+  layout: true
+  calibration: required
+calibration_source: archived_snapshot
+settings: default        # uncorrelated (tensored) single-qubit confusion matrices, direct inverse
+credentials_required: false
+notes: >
+  Readout error mitigation by direct inversion of the tensor product of
+  single-qubit confusion matrices, using mitiq.rem.generate_tensored_inverse_confusion_matrix.
+  The single-qubit matrices are built from the same archived per-job readout error rates
+  that M3 uses (no extra calibration circuits). The mitigated quasi-probability vector is
+  the inverse matrix times the measured probability vector. Mitiq's own
+  mitigate_measurements additionally projects onto the closest probability distribution
+  and re-samples bitstrings; that stochastic re-sampling is not used here, so results are
+  deterministic. Quasi-probabilities are not clipped, so mitigated values can fall outside [-1, 1].

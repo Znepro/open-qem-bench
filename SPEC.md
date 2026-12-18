@@ -1,12 +1,12 @@
 # open-qem-bench — Specification
 
-> Repository: \`Znepro/open-qem-bench\`. License: Apache-2.0 for all code in this repository.
+> Repository: `Znepro/open-qem-bench`. License: Apache-2.0 for all code in this repository.
 > Third-party datasets are **never** copied into this repository. They are fetched at a pinned commit SHA
 > and used under their original license, with the original attribution (see [Data and licensing](#7-data-licensing-and-attribution)).
 
 ## 1. Purpose
 
-\`open-qem-bench\` is a public, reproducible benchmark for **quantum error mitigation (QEM)** methods on
+`open-qem-bench` is a public, reproducible benchmark for **quantum error mitigation (QEM)** methods on
 **fixed, independently published hardware data**. Every method is scored on the same archived circuits,
 counts, calibration snapshots and ideal values, so results can be re-run and checked by anyone.
 
@@ -22,11 +22,11 @@ Design goals:
 ## 2. Maintainer disclosure
 
 This repository is maintained by **ZNEPro**, which also develops one of the methods under test (ZNEPro).
-This is disclosed in the README, in every report, and in \`MAINTAINERS.md\`. To limit the effect of that
+This is disclosed in the README, in every report, and in `MAINTAINERS.md`. To limit the effect of that
 conflict of interest:
 
 - Datasets come from **independent third parties** only (see §6).
-- Metrics, tie tolerance, bootstrap settings and table formats are fixed in \`common/\` **before** a method is run,
+- Metrics, tie tolerance, bootstrap settings and table formats are fixed in `common/` **before** a method is run,
   and apply identically to every method.
 - Method authors are invited to submit or review their own method's adapter and settings (§9).
 - Results of the maintainer's method are reported with the same loss tables as every other method.
@@ -35,7 +35,7 @@ conflict of interest:
 
 ## 3. Repository layout
 
-\`\`\`
+```
 open-qem-bench/
 ├── README.md
 ├── SPEC.md
@@ -75,9 +75,9 @@ open-qem-bench/
 │   ├── compare.py
 │   └── check_submission.py   # CI entry point
 └── cache/                    # git-ignored; fetched upstream data lives here only
-\`\`\`
+```
 
-\`cache/\` is git-ignored. CI fails if any file under \`datasets/\` or \`runs/\` contains upstream raw data
+`cache/` is git-ignored. CI fails if any file under `datasets/` or `runs/` contains upstream raw data
 (counts files, calibration snapshots, notebooks with embedded data). Derived per-record outputs
 (expectation values, errors) may be committed with attribution.
 
@@ -96,7 +96,7 @@ The benchmark therefore has two tracks, reported separately.
 | Method | Type | Calibration needed | Notes |
 |---|---|---|---|
 | Raw | baseline | no | unmitigated value from the stored counts |
-| M3 (\`mthree\`) | readout mitigation | yes (readout) | free, open source; runs locally |
+| M3 (`mthree`) | readout mitigation | yes (readout) | free, open source; runs locally |
 | Mitiq REM | readout mitigation | yes (readout calibration circuits/matrices) | only where the dataset archives the needed calibration |
 | QREM | readout mitigation | yes (readout) | only where the dataset archives the needed calibration |
 | ZNEPro (calibrated) | post-processing mitigation | yes (archived snapshot) | hosted API; pinned SDK and engine version recorded |
@@ -123,7 +123,7 @@ circuits, noise-learning circuits) on a simulator or QPU.
 | Method | Type | Notes |
 |---|---|---|
 | Mitiq ZNE | multi-scale ZNE | folding + extrapolation; runs on noisy simulator or QPU |
-| \`qiskit-mitigation\` | ZNE, TREX, PEC, post-selection | IBM/Qiskit; some techniques need extra circuits |
+| `qiskit-mitigation` | ZNE, TREX, PEC, post-selection | IBM/Qiskit; some techniques need extra circuits |
 | Qermit | ZNE, PEC (TKET) | Quantinuum |
 | Academic methods | via PR | any published method with an adapter |
 | Commercial services (e.g. Qedma QESEM, Q-CTRL Fire Opal, Algorithmiq TEM) | via PR, submitted by the vendor or a user with access | typically need live QPU access and credentials; results must include the budget fields above |
@@ -137,9 +137,9 @@ Rules for Track B:
 
 ## 5. Method adapter interface
 
-Each \`methods/<method>/adapter.py\` implements:
+Each `methods/<method>/adapter.py` implements:
 
-\`\`\`python
+```python
 class Method:
     name: str            # e.g. "m3"
     track: str           # "A" or "B"
@@ -147,28 +147,28 @@ class Method:
 
     def run(self, record: Record, context: Context) -> MethodResult:
         """Return mitigated values for every metric of the record, plus cost info."""
-\`\`\`
+```
 
-\`MethodResult\` fields:
+`MethodResult` fields:
 
 | field | meaning |
 |---|---|
-| \`values\` | \`{metric_name: mitigated_value}\` for every metric defined by the dataset adapter |
-| \`extra_shots\` | 0 for Track A |
-| \`shot_multiplier\` | 1.0 for Track A |
-| \`calibration_shots\` | 0 if the archived snapshot is reused without new circuits |
-| \`qpu_seconds\` | optional |
-| \`status\` | \`ok\`, \`returned_raw\` (method declined to change the value), \`failed\` |
-| \`notes\` | free text, e.g. internal method flags |
+| `values` | `{metric_name: mitigated_value}` for every metric defined by the dataset adapter |
+| `extra_shots` | 0 for Track A |
+| `shot_multiplier` | 1.0 for Track A |
+| `calibration_shots` | 0 if the archived snapshot is reused without new circuits |
+| `qpu_seconds` | optional |
+| `status` | `ok`, `returned_raw` (method declined to change the value), `failed` |
+| `notes` | free text, e.g. internal method flags |
 
-A failed record is reported as failed, never silently dropped. \`returned_raw\` counts as a tie.
+A failed record is reported as failed, never silently dropped. `returned_raw` counts as a tie.
 
 ## 6. Datasets
 
 | slug | upstream | pinned commit | license (code / data) | devices | role |
 |---|---|---|---|---|---|
-| \`qbench\` | [asif-saad/qbench](https://github.com/asif-saad/qbench) | \`8654de15316ad6dd59b11e60fc855f664ec60880\` | MIT / CC BY 4.0 | \`ibm_kingston\`, \`ibm_marrakesh\`, \`iqm_garnet\` | v1 primary dataset; executed circuits archived; per-job calibration snapshots archived |
-| \`zne_fsbv\` | [vicenzoscavino1999/zne-finite-shot-boundary-validation](https://github.com/vicenzoscavino1999/zne-finite-shot-boundary-validation) | \`4ce700adf5a53984f8e2e466233feb92a6785e7c\` | MIT / MIT | \`ibm_fez\`, \`ibm_kingston\`, \`ibm_marrakesh\` | candidate; **re-transpiled, may not match the executed circuits — lower confidence**; no calibration snapshots archived; stores multi-scale data (Track B replay possible) |
+| `qbench` | [asif-saad/qbench](https://github.com/asif-saad/qbench) | `8654de15316ad6dd59b11e60fc855f664ec60880` | MIT / CC BY 4.0 | `ibm_kingston`, `ibm_marrakesh`, `iqm_garnet` | v1 primary dataset; executed circuits archived; per-job calibration snapshots archived |
+| `zne_fsbv` | [vicenzoscavino1999/zne-finite-shot-boundary-validation](https://github.com/vicenzoscavino1999/zne-finite-shot-boundary-validation) | `4ce700adf5a53984f8e2e466233feb92a6785e7c` | MIT / MIT | `ibm_fez`, `ibm_kingston`, `ibm_marrakesh` | candidate; **re-transpiled, may not match the executed circuits — lower confidence**; no calibration snapshots archived; stores multi-scale data (Track B replay possible) |
 
 Dataset acceptance criteria:
 
@@ -176,12 +176,12 @@ Dataset acceptance criteria:
 2. Hardware counts (not only simulator output) with shot counts.
 3. Enough information to recompute the unmitigated ("raw") values and exact or published ideal values.
 4. A license that permits reuse with attribution.
-5. A confidence label: \`executed circuits replayed as archived\` or \`re-transpiled, may not match the executed circuits\`.
+5. A confidence label: `executed circuits replayed as archived` or `re-transpiled, may not match the executed circuits`.
 
 ## 7. Data, licensing and attribution
 
 - Code in this repository: Apache-2.0.
-- Upstream data is fetched by \`scripts/fetch_dataset.py <slug>\` into \`cache/<slug>@<sha12>/\`, and the checkout
+- Upstream data is fetched by `scripts/fetch_dataset.py <slug>` into `cache/<slug>@<sha12>/`, and the checkout
   is verified to be exactly the pinned commit. Upstream data is never committed.
 - Derived results credit the upstream authors as their license requires. For CC BY 4.0 data, reports include
   the upstream title, authors, repository URL, pinned commit and license link.
@@ -189,25 +189,25 @@ Dataset acceptance criteria:
 
 ## 8. Manifest (required for every run)
 
-\`runs/<run>/manifest.json\` must contain:
+`runs/<run>/manifest.json` must contain:
 
 | field | description |
 |---|---|
-| \`dataset\`, \`upstream_repo\`, \`pinned_commit\` | dataset identity |
-| \`dataset_confidence\` | confidence label |
-| \`track\` | \`A\` or \`B\` |
-| \`methods\` | list of \`{name, version, track, calibration_used}\` |
-| \`engine_versions\` | engine/service versions for hosted methods (e.g. ZNEPro engine version) |
-| \`python_version\`, \`package_versions\` | full environment pins |
-| \`input_hashes\` | sha256 of every input record (counts, circuit, layout) |
-| \`calibration_file_hashes\` | sha256 of every calibration snapshot used |
-| \`raw_match\` | result of the raw-match gate: number checked, max abs difference, tolerance |
-| \`excluded\` | excluded records with the gate that excluded them |
-| \`bootstrap\` | \`B\`, \`seed\`, CI type |
-| \`tie_tolerance\` | outcome tie tolerance |
-| \`budget\` | per method: extra shots, shot multiplier, calibration shots, QPU time |
-| \`created\` | timestamp with UTC offset |
-| \`maintainer_disclosure\` | fixed text naming the maintainer |
+| `dataset`, `upstream_repo`, `pinned_commit` | dataset identity |
+| `dataset_confidence` | confidence label |
+| `track` | `A` or `B` |
+| `methods` | list of `{name, version, track, calibration_used}` |
+| `engine_versions` | engine/service versions for hosted methods (e.g. ZNEPro engine version) |
+| `python_version`, `package_versions` | full environment pins |
+| `input_hashes` | sha256 of every input record (counts, circuit, layout) |
+| `calibration_file_hashes` | sha256 of every calibration snapshot used |
+| `raw_match` | result of the raw-match gate: number checked, max abs difference, tolerance |
+| `excluded` | excluded records with the gate that excluded them |
+| `bootstrap` | `B`, `seed`, CI type |
+| `tie_tolerance` | outcome tie tolerance |
+| `budget` | per method: extra shots, shot multiplier, calibration shots, QPU time |
+| `created` | timestamp with UTC offset |
+| `maintainer_disclosure` | fixed text naming the maintainer |
 
 ## 9. Fairness and anti-bias rules
 
@@ -217,7 +217,7 @@ Dataset acceptance criteria:
    numbers are recomputed from the stored counts and must agree within the dataset tolerance (qbench: 1e-9).
    Records that fail are excluded and listed in the manifest.
 4. **Same inputs for all methods** within a track; same records, same metrics, same ideals.
-5. **95% paired bootstrap CIs** for MAE and for paired differences (percentile bootstrap, fixed \`B\` and seed,
+5. **95% paired bootstrap CIs** for MAE and for paired differences (percentile bootstrap, fixed `B` and seed,
    recorded in the manifest). Row ordering used for the bootstrap is fixed and documented so CIs reproduce exactly.
 6. **Win / loss / tie** per record and metric on absolute error to the ideal, with a fixed tie tolerance.
    Ties are reported separately, never counted as wins.
@@ -225,7 +225,7 @@ Dataset acceptance criteria:
    against Raw and against each baseline, by device, family and circuit. Summary tables show losses in bold.
 8. **Mandatory manifest** with versions, engine versions and input hashes (§8).
 9. **Budget transparency.** Track B reports shot multiplier, calibration-shot overhead and QPU time.
-10. **Maintainer disclosure** in README, reports and \`MAINTAINERS.md\`.
+10. **Maintainer disclosure** in README, reports and `MAINTAINERS.md`.
 11. **No cherry-picking.** A submission covers every record of the dataset (or lists exclusions with reasons).
 12. **Method authors' settings.** A method is first run with its documented default settings; author-tuned
     settings may be added as a separate, labelled variant.
@@ -233,8 +233,8 @@ Dataset acceptance criteria:
 ## 10. Metrics
 
 - Primary score: **mean absolute error (MAE)** to the ideal, per metric group.
-- qbench metric groups: **headline** (\`signed_z_mean\` for BV, Grover, QFT round-trip; \`zz_mean\` for GHZ) and
-  **parity** (\`parity\`).
+- qbench metric groups: **headline** (`signed_z_mean` for BV, Grover, QFT round-trip; `zz_mean` for GHZ) and
+  **parity** (`parity`).
 - Paired difference of absolute errors between two methods, with 95% CI.
 - W/L/T counts per comparison.
 - Breakdowns by device, family and circuit.
@@ -247,7 +247,7 @@ On every PR, CI:
 2. fetches each referenced dataset at its pinned SHA and verifies the commit;
 3. runs the input gates including raw-match;
 4. runs Raw and M3 on Track A datasets (no secrets needed);
-5. regenerates \`report.md\` from \`results.csv\` and checks it matches the committed report;
+5. regenerates `report.md` from `results.csv` and checks it matches the committed report;
 6. validates the manifest schema;
 7. checks the disclosure text is present.
 
@@ -256,7 +256,7 @@ derived outputs, manifest and hashes, and maintainers may re-run them.
 
 ## 12. Roadmap (proposal)
 
-- v1: Track A on \`qbench\` (3 QPUs, 252 circuits): Raw, M3, ZNEPro (calibrated), ZNEPro (uncalibrated).
+- v1: Track A on `qbench` (3 QPUs, 252 circuits): Raw, M3, ZNEPro (calibrated), ZNEPro (uncalibrated).
 - v1.x: add Mitiq REM / QREM where calibration allows.
-- v2: Track B on noisy simulators with equal shot budgets; optional \`zne_fsbv\` replay (with its confidence label).
+- v2: Track B on noisy simulators with equal shot budgets; optional `zne_fsbv` replay (with its confidence label).
 - Later: external datasets contributed by the community; external maintainers.
