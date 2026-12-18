@@ -1,0 +1,22 @@
+slug: qbench
+title: "qbench: Calibration-Based Noisy Simulators versus Real Quantum Hardware Across Sessions"
+repo_url: https://github.com/asif-saad/qbench
+pinned_commit: 8654de15316ad6dd59b11e60fc855f664ec60880   # tag-equivalent "Version 1.1", 2026-12-09
+license:
+  code: MIT
+  data: CC-BY-4.0          # data/ and results/; attribution required in any derived output
+citation: CITATION.cff (upstream)
+devices: [ibm_kingston, ibm_marrakesh, iqm_garnet]
+sessions: [S01, S02, S03, S04, S05, S06, S07]   # 2026-11-01 .. 2026-12-05; pilot jobs excluded
+shots: {ibm: 8192, iqm: 2048}
+families: [ghz, bv, grover, qft_roundtrip]
+inputs_used:
+  raw_records: data/raw/S??__<device>__<job>.json   # counts, transpiled QPY, layout, calibration snapshot
+  published_table: data/processed/results.csv       # hw_fidelity / hw_success_prob per run (raw-match reference)
+  circuit_builders: src/qbench/circuits.py          # imported from the cache to compute exact ideals
+notes: >
+  Each record is a single lambda = 1 execution (no folding), so it fits ZNEPro's
+  single-run input. IBM calibration snapshots are Qiskit BackendProperties dicts.
+  IQM snapshots are IQM Resonance quality-metric sets.
+confidence_label: "executed circuits replayed as archived"
+calibration_snapshots: archived

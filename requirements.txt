@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.5
+qiskit==2.6.3
+mthree==3.0.0
+# Optional, only to re-run the ZNEPro arm (needs ZNEPRO_API_KEY):
+# znepro==1.4.5

@@ -1,0 +1,18 @@
+# The dataset's own reported numbers. Values are read from the fetched upstream
+# files at the pinned commit (they are not copied here).
+slug: qbench
+published_raw:
+  source_file: data/processed/results.csv
+  key: [session_id, device_id, circuit_id]
+  columns:
+    hw_fidelity: "Hellinger fidelity of the hardware histogram to the exact ideal distribution, (sum sqrt(p q))^2"
+    hw_success_prob: "fraction of shots equal to the target bitstring (bv, grover, qft_roundtrip; empty for ghz)"
+  aggregate_with_ci:
+    source_file: results/tables/rq1_prediction_gap.csv
+    columns: [hw_fidelity, hw_fidelity_lo, hw_fidelity_hi]   # mean over 7 sessions, bootstrap 95% CI
+published_zne: none        # the study does not apply ZNE or any error mitigation
+ideal:
+  method: exact statevector of the logical circuit rebuilt from the record's family/params with upstream src/qbench/circuits.py
+raw_match:
+  recompute: [hw_fidelity, hw_success_prob]
+  tolerance_abs: 1.0e-9

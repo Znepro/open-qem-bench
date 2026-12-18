@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it and the upstream datasets it uses."
+title: "open-qem-bench: a public, reproducible benchmark for quantum error mitigation"
+authors:
+  - name: "ZNEPro"
+repository-code: "https://github.com/Znepro/open-qem-bench"
+license: Apache-2.0

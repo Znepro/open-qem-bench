@@ -1,0 +1,23 @@
+open-qem-bench
+Copyright 2026 ZNEPro
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party data
+----------------
+This repository does not redistribute third-party data. Datasets are fetched at a pinned
+commit into cache/ (git-ignored) and used under their original licenses.
+
+Derived results under runs/ are computed from:
+
+  qbench: Calibration-Based Noisy Simulators versus Real Quantum Hardware Across Sessions
+  Asif Mohammed Saad, Department of Computer Science, Tulane University
+  https://github.com/asif-saad/qbench
+  pinned commit 8654de15316ad6dd59b11e60fc855f664ec60880 (version 1.1)
+  Data: Creative Commons Attribution 4.0 International (CC BY 4.0),
+        https://creativecommons.org/licenses/by/4.0/
+  Code: MIT License
+
+Changes: per-record expectation values and error metrics were recomputed from the stored
+counts and processed with the methods listed in each run's manifest. No upstream file was
+modified.

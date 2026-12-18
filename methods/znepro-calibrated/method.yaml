@@ -1,0 +1,19 @@
+name: znepro-calibrated
+track: A
+version: "znepro SDK 1.4.2 (IBM) / 1.4.5 (IQM Garnet); engine 0.2.0"
+license: "ZNEPro SDK client is Apache-2.0; the mitigation engine is a hosted service"
+homepage: "https://www.znepro.com"
+maintained_by: "ZNEPro"
+submitted_by: "ZNEPro (repository maintainer)"
+inputs_required:
+  counts: true
+  circuit: true
+  layout: true
+  calibration: required
+calibration_source: archived_snapshot
+settings: default
+credentials_required: true     # ZNEPRO_API_KEY; hosted API, consumes EMS credit
+notes: >
+  Post-processing of the stored lambda = 1 histogram plus the archived per-job
+  calibration snapshot; 0 extra shots. Optional: the committed derived results
+  can be scored without credentials.

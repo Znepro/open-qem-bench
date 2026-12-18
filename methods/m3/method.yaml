@@ -1,0 +1,20 @@
+name: m3
+track: A
+version: "mthree 3.0.0"
+license: Apache-2.0
+homepage: "https://github.com/Qiskit-Partners/mthree"
+maintained_by: "mthree authors (Qiskit Partners); this adapter by the repository maintainer"
+submitted_by: "ZNEPro (repository maintainer)"
+inputs_required:
+  counts: true
+  circuit: true
+  layout: true
+  calibration: required
+calibration_source: archived_snapshot
+settings: default        # mthree apply_correction defaults
+credentials_required: false
+notes: >
+  Readout (measurement) error mitigation only. Per-physical-qubit assignment
+  matrices are built from the archived per-job calibration snapshot: IBM
+  BackendProperties (prob_meas0_prep1, prob_meas1_prep0) or IQM quality-metric
+  sets (metrics.ssro.measure.constant.<qubit>.error_0_to_1 / error_1_to_0).
