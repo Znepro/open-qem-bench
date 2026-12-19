@@ -5,3 +5,15 @@ authors:
   - name: "ZNEPro"
 repository-code: "https://github.com/Znepro/open-qem-bench"
 license: Apache-2.0
+references:
+  - type: dataset
+    title: "qbench: Calibration-Based Noisy Simulators versus Real Quantum Hardware Across Sessions"
+    authors:
+      - family-names: "Saad"
+        given-names: "Asif Mohammed"
+        affiliation: "Department of Computer Science, Tulane University"
+    repository-code: "https://github.com/asif-saad/qbench"
+    version: "1.1"
+    commit: "8654de15316ad6dd59b11e60fc855f664ec60880"
+    date-released: "2026-12-09"
+    license: "CC-BY-4.0"
